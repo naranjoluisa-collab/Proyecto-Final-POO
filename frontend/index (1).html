@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Sports MDE — Centro de Entrenamiento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3408/3408506.png">
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="logo" onclick="showSection('home')">
+    <div class="logo-icon"></div>
+    E-<span>SPORTS</span> MDE
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showSection('home',this)">Inicio</a></li>
+    <li><a href="#" onclick="showSection('plataformas',this)">Plataformas</a></li>
+    <li><a href="#" onclick="showSection('juegos',this)">Juegos</a></li>
+    <li><a href="#" onclick="showSection('equipos',this)">Equipos</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="nav-status-dot"></div>
+    Sistema Activo
+  </div>
+</nav>
+
+<!-- ── HOME ── -->
+<div id="section-home">
+  <div class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow-l"></div>
+    <div class="hero-glow-r"></div>
+    <div class="hero-corner tl"></div>
+    <div class="hero-corner tr"></div>
+    <div class="hero-corner bl"></div>
+    <div class="hero-corner br"></div>
+    <div class="hero-badge">// Alcaldía de Medellín — Sistema Activo</div>
+    <h1>CENTRO DE<br>ENTRENAMIENTO <span>E-<em>SPORTS</em></span></h1>
+    <p class="hero-sub">Secretaría de la Juventud &nbsp;·&nbsp; INDER &nbsp;·&nbsp; <span>Ciudad del Río</span></p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="showSection('plataformas')">Ver Plataformas</button>
+      <button class="btn btn-outline" onclick="showSection('equipos')">Explorar Equipos</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="stat-plataformas">—</div>
+      <div class="stat-label">Plataformas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-juegos">—</div>
+      <div class="stat-label">Juegos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-equipos">—</div>
+      <div class="stat-label">Equipos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PLATAFORMAS ── -->
+<div id="section-plataformas" style="display:none; padding-top:64px;">
+  <section>
+    <div class="section-actions">
+      <div class="section-header" style="margin-bottom:0; flex:1;">
+        <div class="section-line-l"></div>
+        <span class="section-title">// Plataformas Disponibles</span>
+        <div class="section-line-r"></div>
+      </div>
+      <button class="btn-add" style="margin-left:24px;" onclick="openModal('plataforma')">+ Agregar</button>
+    </div>
+    <div id="plataformas-grid" class="cards-grid">
+      <div class="loading">Cargando datos...<div class="loading-bar"></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── JUEGOS ── -->
+<div id="section-juegos" style="display:none; padding-top:64px;">
+  <section>
+    <div class="section-actions">
+      <div class="section-header" style="margin-bottom:0; flex:1;">
+        <div class="section-line-l"></div>
+        <span class="section-title">// Juegos del Centro</span>
+        <div class="section-line-r"></div>
+      </div>
+      <button class="btn-add" style="margin-left:24px;" onclick="openModal('juego')">+ Agregar</button>
+    </div>
+    <div id="juegos-grid" class="cards-grid">
+      <div class="loading">Cargando datos...<div class="loading-bar"></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── EQUIPOS ── -->
+<div id="section-equipos" style="display:none; padding-top:64px;">
+  <section>
+    <div class="section-actions">
+      <div class="section-header" style="margin-bottom:0; flex:1;">
+        <div class="section-line-l"></div>
+        <span class="section-title">// Equipos Registrados</span>
+        <div class="section-line-r"></div>
+      </div>
+      <button class="btn-add" style="margin-left:24px;" onclick="openModal('equipo')">+ Agregar</button>
+    </div>
+    <div id="equipos-grid" class="cards-grid">
+      <div class="loading">Cargando datos...<div class="loading-bar"></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">E-<span>SPORTS</span> MDE</div>
+  <div class="footer-text">Alcaldía de Medellín &nbsp;·&nbsp; Secretaría de la Juventud &nbsp;·&nbsp; INDER &nbsp;·&nbsp; SENA Ficha 3312822</div>
+</footer>
+
+<!-- ── MODAL PLATAFORMA ── -->
+<div class="modal-overlay" id="modal-plataforma">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-plataforma-title">Nueva Plataforma</span>
+      <button class="modal-close" onclick="closeModal('plataforma')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="plataforma-id" />
+      <div class="form-group">
+        <label class="form-label">Nombre</label>
+        <input class="form-input" id="plataforma-nombre" placeholder="Ej: PlayStation 5" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Marca</label>
+        <input class="form-input" id="plataforma-marca" placeholder="Ej: Sony" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('plataforma')">Cancelar</button>
+      <button class="btn-save" onclick="savePlataforma()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL JUEGO ── -->
+<div class="modal-overlay" id="modal-juego">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-juego-title">Nuevo Juego</span>
+      <button class="modal-close" onclick="closeModal('juego')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="juego-id" />
+      <div class="form-group">
+        <label class="form-label">Nombre</label>
+        <input class="form-input" id="juego-nombre" placeholder="Ej: League of Legends" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estudio Desarrollador</label>
+        <input class="form-input" id="juego-estudio" placeholder="Ej: Riot Games" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Calificación ESRB</label>
+        <input class="form-input" id="juego-esrb" placeholder="Ej: T, E, M" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo</label>
+        <select class="form-input" id="juego-tipo">
+          <option value="Digital">Digital</option>
+          <option value="Fisico">Físico</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Número de Jugadores</label>
+        <input class="form-input" type="number" id="juego-jugadores" placeholder="Ej: 10" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input class="form-input" type="number" id="juego-stock" placeholder="Ej: 20" min="0" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('juego')">Cancelar</button>
+      <button class="btn-save" onclick="saveJuego()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL EQUIPO ── -->
+<div class="modal-overlay" id="modal-equipo">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-equipo-title">Nuevo Equipo</span>
+      <button class="modal-close" onclick="closeModal('equipo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="equipo-id" />
+      <div class="form-group">
+        <label class="form-label">Nombre del Equipo</label>
+        <input class="form-input" id="equipo-nombre" placeholder="Ej: Medellín LoL Team" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Seleccionar Juego</label>
+        <select class="form-input" id="equipo-juego">
+          <option value="">Cargando juegos...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Horas de Juego</label>
+        <input class="form-input" type="number" id="equipo-horas" placeholder="Ej: 120" min="0" step="0.01" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('equipo')">Cancelar</button>
+      <button class="btn-save" onclick="saveEquipo()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

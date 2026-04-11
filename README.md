@@ -92,11 +92,3 @@ python manage.py runserver
 
 ## Abrir frontend
 Abrir frontend/index.html en el navegador.
-
--------------------------------------------------
-
-## Paso 7: Commit
-
-```bash
-git add .
-git commit -m "Fix: gitignore, sacar .env y pycache, renombrar archivos, mejorar README"

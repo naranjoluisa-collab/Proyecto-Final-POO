@@ -7,7 +7,7 @@ from .usuario import Usuario
 from .equipo import Equipo
 from .consola import Consola
 from .control import TipoControl, Control
-from .sesion import Sesion, SesionParticipante
+from .sesion import Sesion
 from .comuna import Comuna
 from .barrio import Barrio
 from .tipo_contacto import TipoContacto

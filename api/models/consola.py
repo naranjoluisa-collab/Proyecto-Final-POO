@@ -16,3 +16,13 @@ class Consola(models.Model):
 
     def __str__(self):
         return self.nombre
+    
+    def registrar_entrada(self):
+        self.stock += 1
+        self.save()
+
+    def registrar_salida(self):
+        if self.stock <= 0:
+            raise ValueError(f"Sin stock disponible para la consola '{self.nombre}'.")
+        self.stock -= 1
+        self.save()

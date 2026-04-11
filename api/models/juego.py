@@ -22,3 +22,13 @@ class Juego(models.Model):
 
     def __str__(self):
         return self.nombre
+    
+    def registrar_existencia(self, cantidad):
+        """Registra entrada o salida de stock. Positivo = entrada, Negativo = salida."""
+        if not isinstance(cantidad, int):
+            raise TypeError("La cantidad debe ser un número entero.")
+        nuevo_stock = self.stock + cantidad
+        if nuevo_stock < 0:
+            raise ValueError(f"Stock insuficiente. Actual: {self.stock}, solicitado: {abs(cantidad)}.")
+        self.stock = nuevo_stock
+        self.save()

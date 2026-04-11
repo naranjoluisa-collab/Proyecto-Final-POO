@@ -45,7 +45,6 @@ async function openModal(type, data = null) {
   }
 
   if (type === 'equipo') {
-    // 1. Cargamos la lista de juegos para el select antes de mostrar nada
     await fillJuegoSelect(data ? data.juego : null);
     
     document.getElementById('equipo-id').value     = data ? data.id : '';
@@ -57,7 +56,6 @@ async function openModal(type, data = null) {
   document.getElementById('modal-' + type).classList.add('open');
 }
 
-// Función nueva para llenar el select de juegos
 async function fillJuegoSelect(selectedId = null) {
   const select = document.getElementById('equipo-juego');
   try {
@@ -259,25 +257,31 @@ async function loadEquipos() {
       grid.innerHTML = '<div class="empty-msg">// Sin registros</div>';
       return;
     }
-    grid.innerHTML = items.map(e => `
-      <div class="card mix-card fade-in">
-        <span class="card-tag tag-mix">Equipo</span>
-        <h3>${e.nombre}</h3>
-        <p class="card-meta">
-            <strong>Juego:</strong> ${e.nombre_juego || 'Sin asignar'}<br>
-            Nivel ${e.nivel} &nbsp;·&nbsp; ${e.horas_juego} hrs
-        </p>
-        <div class="card-footer">
-          <div style="display:flex;gap:8px;">
-            <button class="card-btn" onclick='openModal("equipo",${JSON.stringify(e)})'>Editar</button>
-            <button class="btn-delete" onclick="deleteEquipo(${e.id})">Eliminar</button>
+
+    grid.innerHTML = items.map(e => {
+      // Convertir el texto del nivel (ej. "Súper Experto") a formato de clase CSS (ej. "nivel-super-experto")
+      const nivelClase = e.nivel_texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-');
+      
+      return `
+        <div class="card mix-card fade-in">
+          <span class="card-tag tag-mix">Equipo</span>
+          <h3>${e.nombre}</h3>
+          <p class="card-meta">
+              <strong>Juego:</strong> ${e.nombre_juego || 'Sin asignar'}<br>
+              <strong>Horas:</strong> ${e.horas_juego} hrs
+          </p>
+          <div class="card-footer">
+            <div style="display:flex;gap:8px;">
+              <button class="card-btn" onclick='openModal("equipo",${JSON.stringify(e)})'>Editar</button>
+              <button class="btn-delete" onclick="deleteEquipo(${e.id})">Eliminar</button>
+            </div>
+            <span class="status-badge nivel-${nivelClase}">
+              ${e.nivel_texto}
+            </span>
           </div>
-          <span class="status-badge status-online">
-            <span class="status-dot"></span>Activo
-          </span>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   } catch (e) {
     grid.innerHTML = `<div class="error-msg">// Error al conectar con la API<br>${e.message}</div>`;
   }
@@ -289,7 +293,7 @@ async function saveEquipo() {
     nombre:      document.getElementById('equipo-nombre').value.trim(),
     juego:       parseInt(document.getElementById('equipo-juego').value) || null,
     horas_juego: parseFloat(document.getElementById('equipo-horas').value) || 0,
-    nivel:       0,
+    nivel:       0, // El nivel texto lo calcula el backend basado en horas
   };
 
   if (!body.nombre || !body.juego) {
@@ -332,8 +336,8 @@ async function initStats() {
       apiFetch(`${API}/equipos/`),
     ]);
     updateStat('stat-plataformas', getItems(p).length);
-    updateStat('stat-juegos',      getItems(j).length);
-    updateStat('stat-equipos',     getItems(e).length);
+    updateStat('stat-juegos',       getItems(j).length);
+    updateStat('stat-equipos',      getItems(e).length);
   } catch (_) {}
 }
 

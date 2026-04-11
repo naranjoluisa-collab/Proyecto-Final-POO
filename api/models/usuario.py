@@ -20,3 +20,10 @@ class Usuario(models.Model):
     class Meta:
         managed = False
         db_table = 'api_usuario'
+
+    def asignar_trofeo(self, trofeo):
+        if self.trofeos.filter(id=trofeo.id).exists():
+            raise ValueError(f"El usuario ya posee el trofeo '{trofeo.nombre}'.")
+        self.trofeos.add(trofeo)
+        self.puntos_totales += trofeo.puntos
+        self.save()

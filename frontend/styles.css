@@ -140,14 +140,14 @@ nav::after {
   width: 6px; height: 6px;
   border-radius: 50%;
   background-color: #daa520 !important;
-  box-shadow: 0 0 8px rgba(255, 167, 38, 0.9) !important;;
-  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px rgba(255, 167, 38, 0.9) !important;
+  animation: pulse-status 2s infinite;
 }
 
 @keyframes pulse-status {
-    0% { box-shadow: 0 0 0 0 rgba(255, 202, 40, 0.7); }
-    70% { box-shadow: 0 0 0 8px rgba(255, 202, 40, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 202, 40, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 202, 40, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 202, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 202, 40, 0); }
 }
 
 /* HERO */
@@ -264,50 +264,45 @@ nav::after {
   border: none;
   transition: all 0.2s;
   clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
 }
 .btn-primary {
-    background: transparent;
-    border: 1px solid #daa52083; /* Borde color oro */
-    color: #ffd900a9; /* Texto dorado */
-    box-shadow: inset 0 0 5px rgba(218, 165, 32, 0.2);
+  background: transparent;
+  border: 1px solid #daa52083;
+  color: #ffd900a9;
+  box-shadow: inset 0 0 5px rgba(218, 165, 32, 0.2);
 }
-
 .btn-primary:hover {
-    background: rgba(218, 165, 32, 0.1); /* Fondo muy sutil al pasar el mouse */
-    border-color: #FFD700;
-    color: #FFFFFF;
-    box-shadow: 0 0 15px rgba(218, 165, 32, 0.5);
-    transform: translateY(-2px);
+  background: rgba(218, 165, 32, 0.1);
+  border-color: #FFD700;
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(218, 165, 32, 0.5);
+  transform: translateY(-2px);
 }
-
-/* Botón Outline (Explorar Equipos) */
 .btn-outline {
-    background: transparent;
-    border: 1px solid #daa52083; /* Borde color oro */
-    color: #ffd900a9; /* Texto dorado */
-    box-shadow: inset 0 0 5px rgba(218, 165, 32, 0.2);
+  background: transparent;
+  border: 1px solid #daa52083;
+  color: #ffd900a9;
+  box-shadow: inset 0 0 5px rgba(218, 165, 32, 0.2);
 }
-
 .btn-outline:hover {
-    background: rgba(218, 165, 32, 0.1); /* Fondo muy sutil al pasar el mouse */
-    border-color: #FFD700;
-    color: #FFFFFF;
-    box-shadow: 0 0 15px rgba(218, 165, 32, 0.5);
-    transform: translateY(-2px);
+  background: rgba(218, 165, 32, 0.1);
+  border-color: #FFD700;
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(218, 165, 32, 0.5);
+  transform: translateY(-2px);
 }
-
-/* ── EFECTO DE LÍNEA DE CARGA (Opcional para extra estilo) ── */
 .btn::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: 0.5s;
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
 }
-
 .btn:hover::after {
-    left: 100%;
+  left: 100%;
 }
 
 /* STATS BAR */
@@ -744,3 +739,229 @@ footer::before {
   to   { left: 100%; }
 }
 .fade-in { animation: fadeUp 0.4s ease both; }
+
+
+/* ══════════════════════════════════════════════════════════════
+   BADGES CYBERPUNK — Niveles de Equipos
+   ══════════════════════════════════════════════════════════════ */
+
+/* --- Base compartida para los 3 badges principales --- */
+.status-badge.nivel-super-experto,
+.status-badge.nivel-experto,
+.status-badge.nivel-avanzado {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 7px 24px 7px 14px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 8px 50%);
+  overflow: visible;
+  white-space: nowrap;
+  cursor: default;
+  line-height: 1;
+  height: 28px;
+}
+
+/* Shimmer barriendo el badge */
+.status-badge.nivel-super-experto::after,
+.status-badge.nivel-experto::after,
+.status-badge.nivel-avanzado::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200%;
+  width: 60%;
+  height: 100%;
+  z-index: 2;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 8px 50%);
+  animation: cyberShimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cyberShimmer {
+  0%   { left: -200%; }
+  100% { left: 250%; }
+}
+
+
+/* ═══ SÚPER EXPERTO — Dorado sólido neón ═══ */
+
+.status-badge.nivel-super-experto {
+  color: #0a0a0f;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.12) 1px, rgba(0,0,0,0.12) 2px),
+    linear-gradient(135deg, #f5c518 0%, #ffe066 40%, #f5c518 60%, #d4a800 100%);
+  padding-left: 30px;
+  filter: drop-shadow(0 0 6px rgba(245,197,24,0.7))
+          drop-shadow(0 0 18px rgba(245,197,24,0.4))
+          drop-shadow(0 0 36px rgba(245,197,24,0.15));
+  animation: pulseGoldFilter 2s ease-in-out infinite;
+}
+
+.status-badge.nivel-super-experto::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: cyberShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGoldFilter {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(245,197,24,0.7))
+            drop-shadow(0 0 18px rgba(245,197,24,0.4))
+            drop-shadow(0 0 36px rgba(245,197,24,0.15));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(245,197,24,0.9))
+            drop-shadow(0 0 28px rgba(245,197,24,0.6))
+            drop-shadow(0 0 56px rgba(245,197,24,0.25))
+            drop-shadow(0 0 80px rgba(245,197,24,0.1));
+  }
+}
+
+.status-badge.nivel-super-experto .badge-cyber-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  opacity: 0.85;
+  z-index: 4;
+  line-height: 1;
+}
+
+
+/* ═══ EXPERTO — Cyan neón, texto negro ═══ */
+
+.status-badge.nivel-experto {
+  color: #0a0a0f;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.1) 1px, rgba(0,0,0,0.1) 2px),
+    rgba(0,240,255,0.1);
+  padding-left: 30px;
+  text-shadow: 0 0 8px rgba(0,240,255,0.9), 0 0 18px rgba(0,240,255,0.4);
+  filter: drop-shadow(0 0 6px rgba(0,240,255,0.6))
+          drop-shadow(0 0 16px rgba(0,240,255,0.3))
+          drop-shadow(0 0 32px rgba(0,240,255,0.1));
+  animation: pulseCyanFilter 2.5s ease-in-out infinite;
+}
+
+.status-badge.nivel-experto::after {
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.3), transparent);
+  animation: cyberShimmer 3.5s ease-in-out infinite;
+}
+
+@keyframes pulseCyanFilter {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(0,240,255,0.6))
+            drop-shadow(0 0 16px rgba(0,240,255,0.3))
+            drop-shadow(0 0 32px rgba(0,240,255,0.1));
+    text-shadow: 0 0 8px rgba(0,240,255,0.9), 0 0 18px rgba(0,240,255,0.4);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(0,240,255,0.8))
+            drop-shadow(0 0 24px rgba(0,240,255,0.5))
+            drop-shadow(0 0 48px rgba(0,240,255,0.2))
+            drop-shadow(0 0 72px rgba(0,240,255,0.08));
+    text-shadow: 0 0 12px rgba(0,240,255,1), 0 0 28px rgba(0,240,255,0.6), 0 0 48px rgba(0,240,255,0.2);
+  }
+}
+
+.status-badge.nivel-experto .badge-cyber-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  opacity: 0.9;
+  z-index: 4;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(0,240,255,0.8));
+}
+
+
+
+
+/* ═══ AVANZADO — Magenta neón, texto negro ═══ */
+
+.status-badge.nivel-avanzado {
+  color: #0a0a0f;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.1) 1px, rgba(0,0,0,0.1) 2px),
+    rgba(255,0,229,0.1);
+  padding-left: 30px;
+  text-shadow: 0 0 8px rgba(255,0,229,0.9), 0 0 18px rgba(255,0,229,0.4);
+  filter: drop-shadow(0 0 6px rgba(255,0,229,0.6))
+          drop-shadow(0 0 16px rgba(255,0,229,0.3))
+          drop-shadow(0 0 32px rgba(255,0,229,0.1));
+  animation: pulseMagentaFilter 2.8s ease-in-out infinite;
+}
+
+.status-badge.nivel-avanzado::after {
+  background: linear-gradient(90deg, transparent, rgba(255,0,229,0.3), transparent);
+  animation: cyberShimmer 4s ease-in-out infinite;
+}
+
+@keyframes pulseMagentaFilter {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255,0,229,0.6))
+            drop-shadow(0 0 16px rgba(255,0,229,0.3))
+            drop-shadow(0 0 32px rgba(255,0,229,0.1));
+    text-shadow: 0 0 8px rgba(255,0,229,0.9), 0 0 18px rgba(255,0,229,0.4);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255,0,229,0.8))
+            drop-shadow(0 0 24px rgba(255,0,229,0.5))
+            drop-shadow(0 0 48px rgba(255,0,229,0.2))
+            drop-shadow(0 0 72px rgba(255,0,229,0.08));
+    text-shadow: 0 0 12px rgba(255,0,229,1), 0 0 28px rgba(255,0,229,0.6), 0 0 48px rgba(255,0,229,0.2);
+  }
+}
+
+.status-badge.nivel-avanzado .badge-cyber-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  opacity: 0.9;
+  z-index: 4;
+  line-height: 1;
+  filter: drop-shadow(0 0 4px rgba(255,0,229,0.8));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BORDE LATERAL EN TARJETAS SEGÚN NIVEL
+   ══════════════════════════════════════════════════════════════ */
+
+.card.mix-card {
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.card.mix-card:has(.nivel-super-experto) {
+  border-left-color: #f5c518;
+}
+
+.card.mix-card:has(.nivel-experto) {
+  border-left-color: #00f0ff;
+}
+
+.card.mix-card:has(.nivel-avanzado) {
+  border-left-color: #ff00e5;
+}
+
+.card.mix-card:has(.nivel-amateur) {
+  border-left-color: #3a3a50;
+}
+
+.card.mix-card .card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

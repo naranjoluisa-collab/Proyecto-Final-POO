@@ -1,89 +1,102 @@
-📦 Instalación Paso a Paso:
+==========================================
+Centro de Entrenamiento E-Sports:
+=========================================
 
-Proyecto-Final-POO/
-├── manage.py
-├── requirements.txt      ← CORREGIDO
-├── README.md             ← COMPLETO
-├── .env.example          ← NUEVO (sin contraseña real)
-├── .gitignore            ← ASEGÚRATE DE TENERLO
-├── esports/
-│   ├── settings.py
-│   └── ...
-└── ...
+## Stack Técnico:
+* Backend: Django 6.0.3 + Django REST Framework 3.15.2
+* Base de Datos: MySQL 8.0
+* Documentación API: drf-spectacular (Swagger/OpenAPI 3.0)
+* Frontend: HTML5 + CSS3 + JavaScript Vanilla
+* CORS: django-cors-headers
+-----------------------------------------------
 
+## Endpoints Públicos (API REST):
+Método	           URL	         Descripción
 
-Paso 1: Clonar el repositorio
-git clone https://github.com/naranjoluisa-collab/Proyecto-Final-POO.gitcd 
-cd Proyecto-Final-POO
-Paso 2: Crear entorno virtual
+* GET	/api/v1/plataformas/	Listar plataformas
+
+* POST	/api/v1/plataformas/	Crear plataforma
+
+* PUT	/api/v1/plataformas/{id}/	Editar plataforma
+
+* DELETE	/api/v1/plataformas/{id}/	Eliminar plataforma
+
+* GET	/api/v1/juegos/	Listar juegos
+
+* POST	/api/v1/juegos/	Crear juego
+
+* PUT	/api/v1/juegos/{id}/	Editar juego
+
+* DELETE	/api/v1/juegos/{id}/	Eliminar juego
+
+* GET	/api/v1/equipos/	Listar equipos
+
+* POST	/api/v1/equipos/	Crear equipo
+
+* PUT	/api/v1/equipos/{id}/	Editar equipo
+
+* DELETE	/api/v1/equipos/{id}/	Eliminar equipo
+-------------------------------------------------------
+
+## URLs del Proyecto:
+
+* API: http://127.0.0.1:8000/api/v1/
+* Documentación Swagger: http://127.0.0.1:8000/docs/
+* Admin: http://127.0.0.1:8000/admin/
+* Frontend: Abrir frontend/index.html en navegador
+-------------------------------------------------------
+
+## Instalación:
+
+* Clonar el repositorio
+* git clone <url-del-repo>cd Py-Django
+* Crear entorno virtual e instalar dependencias:
+
 bash
 
-# Windows:
-python -m venv venv
-venv\Scripts\activate
-
-# Linux/Mac:
-python3 -m venv venv
-source venv/bin/activate
-Verás (venv) al inicio de tu terminal cuando esté activo
-
-Paso 3: Instalar dependencias
-bash
-
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-Paso 4: Configurar base de datos MySQL
-Abrir MySQL y ejecutar:
-sql
 
-CREATE DATABASE esports_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-Copiar el archivo de configuración:
+* Configurar variables de entorno:
+
 bash
 
 copy .env.example .env
-Editar .env con tus datos de MySQL:
-env
+# Editar .env con tus credenciales de MySQL
 
-DB_NAME=esports_db
-DB_USER=root
-DB_PASSWORD=tu_contraseña_aqui
-DB_HOST=localhost
-DB_PORT=3306
-SECRET_KEY=genera-una-clave-secreta-aqui
+* Crear base de datos y cargar datos:
 
-Paso 5: Crear las tablas (Migraciones)
 bash
 
-python manage.py makemigrations
-python manage.py migrate
+mysql -u root -p < database/script_final_mysql.sql
 
-Paso 6: Crear usuario administrador (opcional)
+* Ejecutar migraciones:
+
+bash
+
+python manage.py migrate --fake
+
+* Crear superusuario:
+
 bash
 
 python manage.py createsuperuser
-Paso 7: ¡Ejecutar el proyecto!
+
+* Iniciar servidor:
+
 bash
 
 python manage.py runserver
-Paso 8: Abrir en el navegador
-text
+--------------------------------------------------
 
-http://127.0.0.1:8000
+## Abrir frontend
+Abrir frontend/index.html en el navegador.
 
-🛑 Detener el servidor
-Presiona Ctrl + C en la terminal
+-------------------------------------------------
 
-🔄 Para ejecutar otra vez (después de instalado):
+## Paso 7: Commit
 
-bash
-cd PY-DJANGO
-venv\Scripts\activate
-python manage.py runserver
-
-Autores:
-
-Ana Mejia - Aprendiz SENA
-Luisa Naranjo - Aprendiz SENA
-Jhoam Funez - Aprendiz SENA
-Juan Pablo Gonzalez - Aprendiz SENA
-
-Estado del sistema: 🟢 Activo (Dorado Neón)
+```bash
+git add .
+git commit -m "Fix: gitignore, sacar .env y pycache, renombrar archivos, mejorar README"
